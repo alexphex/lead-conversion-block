@@ -1,0 +1,216 @@
+// --- Variables ---
+$lc-primary: #2271b1;
+$lc-text: #333;
+$lc-light-gray: #f4f4f4;
+$lc-border: #ddd;
+$lc-success-bg: #e7f4e9;
+$lc-success-text: #1e4620;
+$lc-error-bg: #fdf2f2;
+$lc-error-text: #9b1c1c;
+$lc-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// --- Common components (work everywhere) ---
+
+// Form input
+.lc-form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid $lc-border;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: $lc-transition;
+    box-sizing: border-box;
+
+    &:focus {
+        outline: none;
+        border-color: $lc-primary;
+        box-shadow: 0 0 0 3px rgba($lc-primary, 0.1);
+    }
+}
+
+// Buttons
+.lc-btn-main {
+    background-color: $lc-primary;
+    color: #fff;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $lc-transition;
+    text-align: center;
+    display: inline-block;
+    text-decoration: none;
+
+    &:hover {
+        background-color: darken($lc-primary, 8%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    &:active {
+        transform: translateY(0);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+// Feedback
+.lc-feedback {
+    margin-top: 1rem;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    text-align: center;
+    animation: lcFadeIn 0.3s ease;
+
+    &.is-success {
+        background-color: $lc-success-bg;
+        color: $lc-success-text;
+        border: 1px solid darken($lc-success-bg, 10%);
+    }
+
+    &.is-error {
+        background-color: $lc-error-bg;
+        color: $lc-error-text;
+        border: 1px solid darken($lc-error-bg, 10%);
+    }
+}
+
+// --- main block ---
+
+.lc-block {
+    box-sizing: border-box;
+    margin: 2rem 0;
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out;
+
+    .lc-block-inner {
+        padding: 2.5rem;
+        background: #fff;
+        border: 1px solid $lc-border;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .lc-title {
+        margin: 0 0 0.75rem 0;
+        font-size: 1.8rem;
+        color: $lc-text;
+        line-height: 1.2;
+    }
+
+    .lc-description {
+        margin-bottom: 1.5rem;
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    // Inline form
+    .lc-form {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+
+        input[type="email"] {
+            @extend .lc-form-input;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .lc-submit-btn {
+            @extend .lc-btn-main;
+        }
+    }
+
+    .lc-trigger-btn {
+        @extend .lc-btn-main;
+    }
+}
+
+// --- Modal window ---
+
+.lc-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    opacity: 0;
+    visibility: hidden;
+    transition: $lc-transition;
+
+    &.is-active {
+        opacity: 1;
+        visibility: visible;
+        
+        .lc-modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+}
+
+.lc-modal-content {
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    position: relative;
+    max-width: 450px;
+    width: 90%;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    transform: scale(0.9);
+    opacity: 0;
+    transition: $lc-transition;
+
+    .lc-modal-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: none;
+        border: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: #bbb;
+        line-height: 1;
+        &:hover { color: $lc-text; }
+    }
+
+    // The form inside the modal is always in a column
+    .lc-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+
+        input[type="email"] { @extend .lc-form-input; }
+        .lc-submit-btn { @extend .lc-btn-main; width: 100%; }
+    }
+}
+
+// --- Animations and Adaptive ---
+
+@keyframes lcFadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .lc-block .lc-block-inner { padding: 1.5rem; }
+    .lc-block .lc-form {
+        flex-direction: column;
+        input[type="email"] { width: 100%; min-width: 0; }
+        .lc-submit-btn { width: 100%; }
+    }
+}

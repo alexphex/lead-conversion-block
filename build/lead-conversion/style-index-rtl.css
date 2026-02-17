@@ -1,0 +1,179 @@
+/*!*******************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[4].use[1]!./node_modules/postcss-loader/dist/cjs.js??ruleSet[1].rules[4].use[2]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[4].use[3]!./src/lead-conversion/style.scss ***!
+  \*******************************************************************************************************************************************************************************************************************************************************/
+.lc-form-input, .lc-modal-content .lc-form input[type=email], .lc-block .lc-form input[type=email] {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 16px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+.lc-form-input:focus, .lc-modal-content .lc-form input[type=email]:focus, .lc-block .lc-form input[type=email]:focus {
+  outline: none;
+  border-color: #2271b1;
+  box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.1);
+}
+.lc-btn-main, .lc-modal-content .lc-form .lc-submit-btn, .lc-block .lc-trigger-btn, .lc-block .lc-form .lc-submit-btn {
+  background-color: #2271b1;
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+}
+.lc-btn-main:hover, .lc-modal-content .lc-form .lc-submit-btn:hover, .lc-block .lc-trigger-btn:hover, .lc-block .lc-form .lc-submit-btn:hover {
+  background-color: rgb(27.4255924171, 91.1497630332, 142.7744075829);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.lc-btn-main:active, .lc-modal-content .lc-form .lc-submit-btn:active, .lc-block .lc-trigger-btn:active, .lc-block .lc-form .lc-submit-btn:active {
+  transform: translateY(0);
+}
+.lc-btn-main:disabled, .lc-modal-content .lc-form .lc-submit-btn:disabled, .lc-block .lc-trigger-btn:disabled, .lc-block .lc-form .lc-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.lc-feedback {
+  margin-top: 1rem;
+  padding: 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  text-align: center;
+  animation: lcFadeIn 0.3s ease;
+}
+.lc-feedback.is-success {
+  background-color: #e7f4e9;
+  color: #1e4620;
+  border: 1px solid rgb(196.0285714286, 227.9714285714, 200.9428571429);
+}
+.lc-feedback.is-error {
+  background-color: #fdf2f2;
+  color: #9b1c1c;
+  border: 1px solid rgb(246.2, 197.8, 197.8);
+}
+.lc-block {
+  box-sizing: border-box;
+  margin: 2rem 0;
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+.lc-block .lc-block-inner {
+  padding: 2.5rem;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+.lc-block .lc-title {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.8rem;
+  color: #333;
+  line-height: 1.2;
+}
+.lc-block .lc-description {
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+  color: #555;
+  line-height: 1.6;
+}
+.lc-block .lc-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lc-block .lc-form input[type=email] {
+  flex: 1;
+  min-width: 250px;
+}
+.lc-modal-overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.lc-modal-overlay.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+.lc-modal-overlay.is-active .lc-modal-content {
+  transform: scale(1);
+  opacity: 1;
+}
+.lc-modal-content {
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  position: relative;
+  max-width: 450px;
+  width: 90%;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.lc-modal-content .lc-modal-close {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #bbb;
+  line-height: 1;
+}
+.lc-modal-content .lc-modal-close:hover {
+  color: #333;
+}
+.lc-modal-content .lc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+.lc-modal-content .lc-form .lc-submit-btn {
+  width: 100%;
+}
+@keyframes lcFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 600px) {
+  .lc-block .lc-block-inner {
+    padding: 1.5rem;
+  }
+  .lc-block .lc-form {
+    flex-direction: column;
+  }
+  .lc-block .lc-form input[type=email] {
+    width: 100%;
+    min-width: 0;
+  }
+  .lc-block .lc-form .lc-submit-btn {
+    width: 100%;
+  }
+}

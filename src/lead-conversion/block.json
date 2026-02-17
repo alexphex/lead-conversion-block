@@ -1,0 +1,78 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "create-block/lead-conversion",
+	"version": "0.1.0",
+	"title": "Lead Conversion",
+	"category": "widgets",
+	"icon": "groups",
+	"description": "Custom dynamic Gutenberg block with conditional rendering, API integration and marketing logic.",
+	"example": {},
+	"supports": {
+		"html": false
+	},
+	"attributes": {
+        "title": {
+            "type": "string",
+            "default": ""
+        },
+        "description": {
+            "type": "string",
+            "default": ""
+        },
+        "buttonText": {
+            "type": "string",
+            "default": "Send"
+        },
+        "placeholder": {
+            "type": "string",
+            "default": "Your email..."
+        },
+        "ctaType": {
+            "type": "string",
+            "default": "inline"
+        },
+        "delay": {
+            "type": "number",
+            "default": 0
+        },
+        "frequency": {
+            "type": "string",
+            "default": "always"
+        },
+        "formId": {
+            "type": "string",
+            "default": "default-form"
+        },
+        "apiEndpoint": {
+            "type": "string",
+            "default": "/wp-json/lead-conversion/v1/submit"
+        },
+        "displayUser": {
+            "type": "string",
+            "default": "all" 
+        },
+        "excludePageIds": {
+            "type": "string",
+            "default": ""
+        },
+        "requireUtm": {
+            "type": "boolean",
+            "default": false
+        },
+        "checkReferrer": {
+            "type": "boolean",
+            "default": false
+        },
+        "frequencyDays": {
+            "type": "number",
+            "default": 0
+        }
+    },
+	"textdomain": "lead-conversion",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}
